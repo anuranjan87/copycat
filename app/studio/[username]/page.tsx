@@ -530,7 +530,7 @@ export default function Page() {
       {/* CONTENT */}
       {/* ---------------------------------------- */}
 
-      <section className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-between px-4 pb-36 pt-24 sm:px-6">
+      <section className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-between px-4 pb-36 pt-24 sm:px-6 xl:ml-60 xl:mr-0 xl:w-[calc(100%-15rem)] xl:max-w-none">
 
         {history.length === 0 ? (
 
@@ -549,7 +549,7 @@ export default function Page() {
 
         ) : (
 
-          <div className="w-full space-y-7 text-sm leading-relaxed sm:text-base">
+          <div className="w-full max-w-3xl space-y-7 text-sm leading-relaxed sm:text-base">
 
             {history.map(
               (item, index) => (
@@ -814,7 +814,7 @@ export default function Page() {
       {/* INPUT */}
       {/* ---------------------------------------- */}
 
-      <div className="fixed bottom-16 left-0 right-0 z-40 flex flex-col items-center bg-gradient-to-t from-[#fafafa] via-[#fafafa] p-4 to-transparent dark:from-zinc-950 dark:via-zinc-950 xl:bottom-0">
+      <div className="fixed bottom-16 left-0 right-0 z-40 flex flex-col items-center bg-gradient-to-t from-[#fafafa] via-[#fafafa] p-4 to-transparent dark:from-zinc-950 dark:via-zinc-950 xl:bottom-0 xl:left-60">
 
         <form
           onSubmit={search}
