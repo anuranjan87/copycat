@@ -496,7 +496,7 @@ export default function Page() {
       {/* CONTROLS */}
       {/* ---------------------------------------- */}
 
-      <div className="fixed left-5 top-5 z-50 flex items-center gap-2 sm:left-6 sm:top-6">
+      <div className="fixed right-5 top-5 z-50 flex items-center gap-2 sm:right-6 sm:top-6">
 
         <button
           onClick={reset}
