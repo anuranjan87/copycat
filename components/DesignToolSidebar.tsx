@@ -30,7 +30,7 @@ export default function DesignToolSidebar() {
     .toUpperCase();
 
   const navigation = [
-    { name: "Home", href: "/lander", icon: House },
+    { name: "Chatbot", href: `/studio/${username}`, icon: House },
     { name: "Dashboard", href: `/dashboard/${username}`, icon: House },
     { name: "Templates", href: `/templates/${username}`, icon: LayoutGrid },
     {
