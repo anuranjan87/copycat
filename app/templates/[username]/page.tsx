@@ -32,12 +32,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-import CategoryPills from "@/components/CategoryPills";
-
-import Buttons from "@/components/ui_components/buttons";
-import Colors from "@/components/ui_components/colors";
-import Gradients from "@/components/ui_components/gradients";
-import UserAgent from "@/components/ui_components/user-agent";
 
 import Nav from "@/components/nav";
 import mat from "@/asset/mat.gif";
@@ -66,9 +60,8 @@ export default function Page({ params }: PageProps) {
     );
   }, [user]);
 
-  // Categories: first tab is the user's first name (or "For You")
+  // Workspace categories
   const categories = useMemo(() => getCategories(firstName), [firstName]);
-  const forYouTabName = categories[0]?.name ?? "For You";
   const prefersReducedMotion = useReducedMotion();
 
   // ------------------------------------------------------------
@@ -82,12 +75,10 @@ export default function Page({ params }: PageProps) {
   const [applyRoxFont, setApplyRoxFont] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [activeCategory, setActiveCategory] = useState<string>("Landing Page");
-  const [activeUIComponent, setActiveUIComponent] = useState("Colors");
+  const [activeCategory, setActiveCategory] = useState<string>("AI & SaaS");
   const [siteStatus, setSiteStatus] = useState<
     Awaited<ReturnType<typeof getWebsitePublicationStatus>> | null
   >(null);
-  const isUsernameTabActive = activeCategory === forYouTabName;
 
   // ------------------------------------------------------------
   // Persist and restore the last selected category
@@ -311,17 +302,6 @@ export default function Page({ params }: PageProps) {
   return (
     <div
       className="min-h-screen bg-gradient-to-b from-background to-muted/20 text-foreground font-sans"
-      style={
-        isUsernameTabActive
-          ? {
-              backgroundImage: `linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)), url("")`,
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-              backgroundSize: "cover",
-              backgroundAttachment: "scroll",
-            }
-          : undefined
-      }
     >
       {/* Blank Editor transition */}
       {isOpeningBlankEditor && (
@@ -498,27 +478,7 @@ export default function Page({ params }: PageProps) {
 
         {/* Templates */}
         <section className="pb-16">
-          {activeCategory === "UI Components" ? (
-            <div className="w-full">
-              <CategoryPills
-                activeCategory={activeCategory}
-                onCategoryChange={handleCategoryChange}
-                activeUIComponent={activeUIComponent}
-                onUIComponentChange={setActiveUIComponent}
-              />
-
-              <div className="mt-6 w-full">
-                {activeUIComponent === "Colors" && <Colors />}
-                {activeUIComponent === "Buttons" && <Buttons />}
-                {activeUIComponent === "Gradients" && <Gradients />}
-              </div>
-            </div>
-          ) : activeCategory === forYouTabName ? (
-            <UserAgent
-              username={username}
-              hasPublishedWebsite={siteStatus?.published ?? false}
-            />
-          ) : filteredTemplates.length === 0 ? (
+          {filteredTemplates.length === 0 ? (
             <Card className="mx-auto my-8 max-w-md border-muted/60 bg-muted/10 py-20 text-center">
               <CardContent className="space-y-3">
                 <LayoutGrid className="mx-auto h-10 w-10 text-muted-foreground opacity-50" />
@@ -536,7 +496,7 @@ export default function Page({ params }: PageProps) {
                   className="text-primary"
                   onClick={() => {
                     setSearchQuery("");
-                    setActiveCategory("All");
+                    setActiveCategory(categories[0]?.name ?? "AI & SaaS");
                   }}
                 >
                   Reset filters

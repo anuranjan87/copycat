@@ -31,77 +31,34 @@ const REDIS_TEMPLATE_CATALOG_KEY = "website_templates:catalog";
 const REDIS_TEMPLATE_TTL_SECONDS = 60 * 60 * 12;
 
 const categoryKeywords: Record<string, string[]> = {
-  "Landing Page": [
-    "landing page",
-    "hero section",
-    "cta",
-    "lead generation",
-    "product launch",
-    "homepage",
-    "offer",
-    "sales funnel",
-    "marketing",
-  ],
-  "Entrepreneurs & Startups": [
-    "startup",
-    "founder",
+  "AI & SaaS": [
+    "ai",
     "saas",
+    "startup",
+    "automation",
+    "software",
     "product",
     "launch",
-    "pitch",
-    "growth",
-    "innovation",
-    "company",
-  ],
-  "Professional Services": [
-    "consulting",
-    "agency",
-    "business",
-    "service",
-    "professional",
-    "strategy",
-    "expert",
-    "client acquisition",
-  ],
-  "Job Search": [
-    "resume",
-    "cv",
-    "portfolio",
-    "applicant",
-    "job search",
-    "career",
-    "profile",
-    "hire me",
-  ],
-  "Blog & Content": [
-    "blog",
-    "content",
-    "writing",
-    "editorial",
-    "storytelling",
-    "articles",
-    "insights",
-    "newsletter",
-  ],
-  "AI Agent": [
-    "ai",
-    "agent",
-    "automation",
-    "assistant",
-    "workflow",
     "chatbot",
-    "software",
   ],
-  "UI Components": [
-    "ui",
-    "components",
-    "design system",
-    "widgets",
-    "frontend",
-    "interface",
-    "ux",
+  "Real Estate": [
+    "real estate",
+    "property",
+    "home",
+    "house",
+    "listing",
+    "agent",
+    "rent",
   ],
-  Ecommerce: [
+  "Solar & Renewable Energy": [
+    "solar",
+    "renewable",
+    "energy",
+    "green",
+    "sustainability",
+    "clean power",
+  ],
+  "E-commerce": [
     "ecommerce",
     "store",
     "shop",
@@ -110,6 +67,16 @@ const categoryKeywords: Record<string, string[]> = {
     "checkout",
     "retail",
     "catalog",
+  ],
+  "Careers & Recruitment": [
+    "career",
+    "resume",
+    "cv",
+    "job",
+    "recruitment",
+    "hiring",
+    "candidate",
+    "applicant",
   ],
 };
 
@@ -128,7 +95,7 @@ function uniqueStrings(values: string[]): string[] {
 }
 
 function inferTemplateEntryFromStaticMeta(template: TemplateMeta): TemplateCatalogEntry {
-  const category = template.category || "Landing Page";
+  const category = template.category || "AI & SaaS";
   const tags = uniqueStrings([
     template.title,
     template.description,
@@ -166,7 +133,7 @@ async function fetchTemplateCatalogFromDatabase(): Promise<TemplateCatalogEntry[
 
       const title = fallback?.title ?? `Template ${row.id}`;
       const description = fallback?.description ?? "Website template";
-      const category = fallback?.category ?? "Landing Page";
+      const category = fallback?.category ?? "AI & SaaS";
       const mood = fallback?.mood ?? "Landing page";
 
       return {

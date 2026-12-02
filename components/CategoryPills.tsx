@@ -20,7 +20,7 @@ export default function CategoryPills({
 }: CategoryPillsProps) {
   const categoryScrollRef = useRef<HTMLDivElement>(null);
 
-  const showUIComponents = activeCategory === "UI Components";
+  const showUIComponents = false;
 
   const handleUIComponentClick = (subcategory: string) => {
     onUIComponentChange?.(subcategory);
