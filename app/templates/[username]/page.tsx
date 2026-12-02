@@ -18,8 +18,6 @@ import { useSubscription } from "@/components/subscription-provider";
 
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   LayoutGrid,
   Loader2,
   Plus,
@@ -218,22 +216,6 @@ export default function Page({ params }: PageProps) {
   }, []);
 
   // ------------------------------------------------------------
-  // Category scrolling
-  // ------------------------------------------------------------
-
-  const scrollCategories = (direction: "left" | "right") => {
-    const element = categoryScrollRef.current;
-    if (!element) return;
-
-    const amount = Math.max(element.clientWidth * 0.65, 250);
-
-    element.scrollBy({
-      left: direction === "right" ? amount : -amount,
-      behavior: "smooth",
-    });
-  };
-
-  // ------------------------------------------------------------
   // Blank Editor
   // ------------------------------------------------------------
 
@@ -380,26 +362,6 @@ export default function Page({ params }: PageProps) {
 
             {/* Categories */}
             <div className="relative w-full pt-10">
-              <div className="absolute left-0 top-0 z-30 flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-label="Previous categories"
-                  onClick={() => scrollCategories("left")}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:bg-muted hover:text-foreground active:scale-95"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-
-                <button
-                  type="button"
-                  aria-label="More categories"
-                  onClick={() => scrollCategories("right")}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:bg-muted hover:text-foreground active:scale-95"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-
               <div
                 ref={categoryScrollRef}
                 className="flex items-center gap-2.5 overflow-x-auto scroll-smooth py-1 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
