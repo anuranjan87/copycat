@@ -1,15 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { useParams, usePathname } from "next/navigation";
 import {
   Brush,
   Circle,
   Crop,
   Eraser,
   Hand,
+  LayoutTemplate,
   Lasso,
   MousePointer2,
   PaintBucket,
+  PanelsTopLeft,
   PenTool,
   Pipette,
   Square,
@@ -35,12 +39,39 @@ const sidebarTools = [
 export default function DesignToolSidebar() {
   const [activeTool, setActiveTool] = useState("Select");
   const [color, setColor] = useState("#c4b5fd");
+  const { username } = useParams<{ username: string }>();
+  const pathname = usePathname();
+  const pageLinks = [
+    { name: "Studio", href: `/studio/${username}`, icon: PanelsTopLeft },
+    { name: "Templates", href: `/templates/${username}`, icon: LayoutTemplate },
+  ];
 
   return (
     <aside
-      aria-label="Design tools"
+      aria-label="Studio navigation and design tools"
       className="fixed left-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-1 rounded-lg border border-white/10 bg-[#181818] p-1.5 text-white shadow-xl xl:flex"
     >
+      {pageLinks.map(({ name, href, icon: Icon }) => {
+        const isActive = pathname === href || pathname.startsWith(`${href}/`);
+
+        return (
+          <Link
+            key={name}
+            href={href}
+            title={name}
+            aria-label={name}
+            aria-current={isActive ? "page" : undefined}
+            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
+              isActive
+                ? "bg-white/20 text-white"
+                : "text-white/70 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            <Icon className="h-4 w-4" strokeWidth={1.7} />
+          </Link>
+        );
+      })}
+      <div aria-hidden="true" className="my-1 h-px w-6 bg-white/20" />
       {sidebarTools.map(({ name, icon: Icon }) => (
         <button
           key={name}
