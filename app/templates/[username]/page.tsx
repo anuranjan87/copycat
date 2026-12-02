@@ -329,7 +329,7 @@ export default function Page({ params }: PageProps) {
       <DesignToolSidebar />
 
       <main
-        className="mx-auto mt-20 w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8"
+        className="mx-auto mt-20 w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8 xl:mx-0 xl:ml-60 xl:w-[calc(100%-15rem)]"
         style={{ zoom: "0.80" }}
       >
         {/* Header */}
