@@ -10,6 +10,7 @@ import {
 import { useParams } from "next/navigation"
 import { CodeEditor } from "@/components/code-editor"
 import EditorContent1 from "@/components/EditorContent1"
+import DesignToolSidebar from "@/components/DesignToolSidebar"
 import { CheckCircle2, ExternalLink, Pencil, Users } from "lucide-react"
 
 type WebsiteTemplate = {
@@ -488,6 +489,8 @@ export default function Page() {
 
   return (
     <main className="min-h-screen bg-[#fafafa] text-zinc-800 antialiased transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100">
+
+      <DesignToolSidebar />
 
       {/* ---------------------------------------- */}
       {/* CONTROLS */}
