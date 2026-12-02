@@ -364,89 +364,93 @@ export default function Page({ params }: PageProps) {
         </header>
 
         {/* Action bar */}
-        <div className="mb-10 mt-6 flex flex-col items-center justify-between gap-5 md:mt-0 md:flex-row">
-          {/* Categories */}
-          <div className="relative min-w-0 flex-1 w-full md:w-auto">
-            <div className="absolute -top-11 left-0 z-30 flex items-center gap-1">
-              <button
-                type="button"
-                aria-label="Previous categories"
-                onClick={() => scrollCategories("left")}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:bg-muted hover:text-foreground active:scale-95"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                aria-label="More categories"
-                onClick={() => scrollCategories("right")}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:bg-muted hover:text-foreground active:scale-95"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div
-              ref={categoryScrollRef}
-              className="flex items-center gap-2.5 overflow-x-auto scroll-smooth py-1 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {categories.map((category) => {
-                const Icon = category.icon;
-                const isActive = activeCategory === category.name;
-
-                return (
-                  <Button
-                    key={category.name}
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleCategoryChange(category.name)}
-                    data-category={category.name}
-                    aria-pressed={isActive}
-                    className={`relative isolate h-9 shrink-0 gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-[color,transform] duration-300 ease-out active:scale-[0.98] ${
-                      isActive
-                        ? "text-background hover:text-background"
-                        : "text-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="active-category-pill"
-                        aria-hidden="true"
-                        transition={prefersReducedMotion
-                          ? { duration: 0 }
-                          : {
-                              type: "spring",
-                              stiffness: 360,
-                              damping: 34,
-                              mass: 0.85,
-                            }}
-                        className="absolute inset-0 -z-10 rounded-full border border-foreground bg-foreground shadow-[0_3px_12px_rgba(0,0,0,0.12)]"
-                      />
-                    )}
-                    <Icon className="h-4 w-4 shrink-0" />
-                    {category.name}
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Search + actions */}
-          <div className="hidden w-full items-center gap-3 md:flex md:w-auto">
-            <div className="relative flex-1 md:w-64">
+        <div className="mb-10 mt-6 flex flex-col items-stretch gap-4 md:mt-0 md:flex-row md:items-end">
+          <div className="min-w-0 flex-1">
+            {/* Search */}
+            <div className="relative w-full">
               <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-
               <Input
                 type="text"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Tell your idea.."
-                className="rounded-full border-muted-foreground/20 bg-muted/10 pl-10 focus-visible:ring-primary"
+                className="w-full rounded-full border-muted-foreground/20 bg-muted/10 pl-10 focus-visible:ring-primary"
               />
             </div>
 
+            {/* Categories */}
+            <div className="relative w-full pt-10">
+              <div className="absolute left-0 top-0 z-30 flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-label="Previous categories"
+                  onClick={() => scrollCategories("left")}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:bg-muted hover:text-foreground active:scale-95"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <button
+                  type="button"
+                  aria-label="More categories"
+                  onClick={() => scrollCategories("right")}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-background text-muted-foreground shadow-sm transition-all duration-200 hover:scale-105 hover:bg-muted hover:text-foreground active:scale-95"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div
+                ref={categoryScrollRef}
+                className="flex items-center gap-2.5 overflow-x-auto scroll-smooth py-1 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {categories.map((category) => {
+                  const Icon = category.icon;
+                  const isActive = activeCategory === category.name;
+
+                  return (
+                    <Button
+                      key={category.name}
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleCategoryChange(category.name)}
+                      data-category={category.name}
+                      aria-pressed={isActive}
+                      className={`relative isolate h-9 shrink-0 gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-[color,transform] duration-300 ease-out active:scale-[0.98] ${
+                        isActive
+                          ? "text-background hover:text-background"
+                          : "text-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="active-category-pill"
+                          aria-hidden="true"
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0 }
+                              : {
+                                  type: "spring",
+                                  stiffness: 360,
+                                  damping: 34,
+                                  mass: 0.85,
+                                }
+                          }
+                          className="absolute inset-0 -z-10 rounded-full border border-foreground bg-foreground shadow-[0_3px_12px_rgba(0,0,0,0.12)]"
+                        />
+                      )}
+                      <Icon className="h-4 w-4 shrink-0" />
+                      {category.name}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="flex justify-end">
             <Button
               type="button"
               variant="outline"
@@ -472,7 +476,6 @@ export default function Page({ params }: PageProps) {
                 </>
               )}
             </Button>
-
           </div>
         </div>
 
