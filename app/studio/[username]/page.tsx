@@ -1107,18 +1107,27 @@ function TemplatePreview({
   template: WebsiteTemplate
 }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950">
-      <div
-        className="w-full"
-        style={{ zoom: 0.65 }}
-      >
-        <iframe
-          srcDoc={buildPreviewDocument(template)}
-          title={`Preview of website template ${template.id}`}
-          sandbox="allow-scripts allow-same-origin"
-          className="h-full w-full bg-white"
-          style={{ aspectRatio: "16/9" }}
-        />
+    <div className="relative mt-3 border border-orange-500">
+      <span className="absolute -left-px -top-[13px] z-10 bg-orange-500 px-1.5 py-0.5 text-[9px] font-medium leading-3 text-white">
+        UI Preview
+      </span>
+      <span aria-hidden="true" className="absolute -left-1 -top-1 z-10 size-2 bg-orange-500" />
+      <span aria-hidden="true" className="absolute -right-1 -top-1 z-10 size-2 bg-orange-500" />
+      <span aria-hidden="true" className="absolute -bottom-1 -left-1 z-10 size-2 bg-orange-500" />
+      <span aria-hidden="true" className="absolute -bottom-1 -right-1 z-10 size-2 bg-orange-500" />
+      <div className="overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+        <div
+          className="w-full"
+          style={{ zoom: 0.65 }}
+        >
+          <iframe
+            srcDoc={buildPreviewDocument(template)}
+            title={`Preview of website template ${template.id}`}
+            sandbox="allow-scripts allow-same-origin"
+            className="h-full w-full bg-white"
+            style={{ aspectRatio: "16/9" }}
+          />
+        </div>
       </div>
     </div>
   )
