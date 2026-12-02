@@ -32,7 +32,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 
-import Nav from "@/components/nav";
 import mat from "@/asset/mat.gif";
 
 interface PageProps {
@@ -324,12 +323,10 @@ export default function Page({ params }: PageProps) {
         </div>
       )}
 
-      <Nav username={username} />
-
       <DesignToolSidebar />
 
       <main
-        className="mx-auto mt-20 w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8 xl:mx-0 xl:ml-60 xl:w-[calc(100%-15rem)]"
+        className="mx-auto mt-6 w-full max-w-7xl flex-1 px-4 py-10 pb-24 sm:px-6 lg:px-8 xl:mx-0 xl:ml-60 xl:w-[calc(100%-15rem)] xl:pb-10"
         style={{ zoom: "0.80" }}
       >
         {/* Header */}

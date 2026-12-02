@@ -814,7 +814,7 @@ export default function Page() {
       {/* INPUT */}
       {/* ---------------------------------------- */}
 
-      <div className="fixed bottom-0 left-0 right-0 z-40 flex flex-col items-center bg-gradient-to-t from-[#fafafa] via-[#fafafa] p-4 to-transparent dark:from-zinc-950 dark:via-zinc-950">
+      <div className="fixed bottom-16 left-0 right-0 z-40 flex flex-col items-center bg-gradient-to-t from-[#fafafa] via-[#fafafa] p-4 to-transparent dark:from-zinc-950 dark:via-zinc-950 xl:bottom-0">
 
         <form
           onSubmit={search}

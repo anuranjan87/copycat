@@ -8,8 +8,10 @@ import {
   Globe2,
   House,
   LayoutGrid,
+  Megaphone,
   Settings,
   Sparkles,
+  Tags,
 } from "lucide-react";
 
 export default function DesignToolSidebar() {
@@ -28,30 +30,33 @@ export default function DesignToolSidebar() {
     .toUpperCase();
 
   const navigation = [
+    { name: "Home", href: "/lander", icon: House },
     { name: "Dashboard", href: `/dashboard/${username}`, icon: House },
     { name: "Templates", href: `/templates/${username}`, icon: LayoutGrid },
-    { name: "My Websites", href: `/saved/${username}`, icon: Globe2 },
     {
       name: "Analytics",
       href: `/dashboard/${username}?view=analytics`,
       icon: ChartNoAxesColumn,
     },
+    { name: "Google Ads", href: `/marketing/${username}`, icon: Megaphone },
+    { name: "Saved Items", href: `/saved/${username}`, icon: Globe2 },
+    { name: "Pricing", href: `/pricing/${username}`, icon: Tags },
   ];
 
   return (
     <aside
       aria-label="Main navigation"
-      className="fixed inset-y-0 left-0 z-[60] hidden w-60 flex-col overflow-hidden border-r border-violet-100 bg-gradient-to-b from-[#faf9ff] via-white to-white px-4 py-6 text-slate-800 shadow-sm xl:flex"
+      className="fixed inset-x-0 bottom-0 z-[60] flex h-16 flex-row items-center border-t border-violet-100 bg-white/95 px-2 text-slate-800 shadow-lg backdrop-blur xl:inset-y-0 xl:left-0 xl:right-auto xl:h-auto xl:w-60 xl:flex-col xl:items-stretch xl:overflow-hidden xl:border-r xl:border-t-0 xl:bg-gradient-to-b xl:from-[#faf9ff] xl:via-white xl:to-white xl:px-4 xl:py-6 xl:shadow-sm"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-16 -left-20 size-64 rounded-full bg-violet-100/70"
+        className="pointer-events-none absolute -bottom-16 -left-20 hidden size-64 rounded-full bg-violet-100/70 xl:block"
       />
 
       <Link
         href={`/templates/${username}`}
         aria-label="7 Wingz home"
-        className="relative mb-8 flex items-center gap-2.5 px-1"
+        className="relative mb-8 hidden items-center gap-2.5 px-1 xl:flex"
       >
         <span
           aria-hidden="true"
@@ -62,7 +67,10 @@ export default function DesignToolSidebar() {
         </span>
       </Link>
 
-      <nav aria-label="Workspace" className="relative space-y-1">
+      <nav
+        aria-label="Workspace"
+        className="relative flex w-full items-center justify-around gap-1 overflow-x-auto xl:flex-col xl:items-stretch xl:justify-start xl:space-y-1 xl:overflow-visible"
+      >
         {navigation.map(({ name, href, icon: Icon }) => {
           const route = href.split(/[?#]/)[0];
           const isDashboardRoute =
@@ -84,14 +92,14 @@ export default function DesignToolSidebar() {
               key={name}
               href={href}
               aria-current={isActive ? "page" : undefined}
-              className={`flex h-10 items-center gap-3 rounded-xl px-2.5 text-sm transition-colors ${
+              className={`flex h-11 min-w-10 shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 text-[9px] transition-colors xl:h-10 xl:flex-row xl:justify-start xl:gap-3 xl:px-2.5 xl:text-sm ${
                 isActive
                   ? "bg-violet-100 text-violet-800"
                   : "text-slate-600 hover:bg-violet-50 hover:text-slate-900"
               }`}
             >
               <Icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.8} />
-              <span>{name}</span>
+              <span className="whitespace-nowrap">{name}</span>
             </Link>
           );
         })}
@@ -99,14 +107,14 @@ export default function DesignToolSidebar() {
         <button
           type="button"
           onClick={() => openUserProfile()}
-          className="flex h-10 w-full items-center gap-3 rounded-xl px-2.5 text-sm text-slate-600 transition-colors hover:bg-violet-50 hover:text-slate-900"
+          className="flex h-11 min-w-10 shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 text-[9px] text-slate-600 transition-colors hover:bg-violet-50 hover:text-slate-900 xl:h-10 xl:w-full xl:flex-row xl:justify-start xl:gap-3 xl:px-2.5 xl:text-sm"
         >
           <Settings className="h-[17px] w-[17px] shrink-0" strokeWidth={1.8} />
-          <span>Settings</span>
+          <span className="whitespace-nowrap">Settings</span>
         </button>
       </nav>
 
-      <div className="relative mt-auto">
+      <div className="relative hidden xl:mt-auto xl:block">
         <div className="rounded-2xl bg-violet-100/80 p-3.5">
           <Sparkles className="mb-2 h-5 w-5 fill-violet-500 text-violet-500" />
           <p className="text-sm font-semibold text-slate-900">Create with AI</p>
