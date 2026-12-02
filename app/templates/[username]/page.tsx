@@ -18,11 +18,24 @@ import { useSubscription } from "@/components/subscription-provider";
 
 import {
   ArrowRight,
+  Brush,
+  Circle,
+  Crop,
+  Eraser,
+  Hand,
   LayoutGrid,
+  Lasso,
   Loader2,
+  MousePointer2,
+  PaintBucket,
+  PenTool,
+  Pipette,
   Plus,
+  Square,
   Search,
   Sparkles,
+  Type,
+  WandSparkles,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -37,6 +50,21 @@ import mat from "@/asset/mat.gif";
 interface PageProps {
   params: Promise<{ username: string }>;
 }
+
+const sidebarTools = [
+  { name: "Select", icon: MousePointer2 },
+  { name: "Pen", icon: PenTool },
+  { name: "Lasso", icon: Lasso },
+  { name: "Magic select", icon: WandSparkles },
+  { name: "Crop", icon: Crop },
+  { name: "Eyedropper", icon: Pipette },
+  { name: "Brush", icon: Brush },
+  { name: "Erase", icon: Eraser },
+  { name: "Fill", icon: PaintBucket },
+  { name: "Text", icon: Type },
+  { name: "Rectangle", icon: Square },
+  { name: "Pan", icon: Hand },
+];
 
 export default function Page({ params }: PageProps) {
   const { username } = use(params);
@@ -72,6 +100,8 @@ export default function Page({ params }: PageProps) {
   const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
   const [applyRoxFont, setApplyRoxFont] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeSidebarTool, setActiveSidebarTool] = useState("Select");
+  const [sidebarColor, setSidebarColor] = useState("#c4b5fd");
 
   const [activeCategory, setActiveCategory] = useState<string>("AI & SaaS");
   const [siteStatus, setSiteStatus] = useState<
@@ -324,6 +354,49 @@ export default function Page({ params }: PageProps) {
       )}
 
       <Nav username={username} />
+
+      <aside
+        aria-label="Design tools"
+        className="fixed left-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-1 rounded-lg border border-white/10 bg-[#181818] p-1.5 text-white shadow-xl xl:flex"
+      >
+        {sidebarTools.map(({ name, icon: Icon }) => (
+          <button
+            key={name}
+            type="button"
+            title={name}
+            aria-label={name}
+            aria-pressed={activeSidebarTool === name}
+            onClick={() => setActiveSidebarTool(name)}
+            className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
+              activeSidebarTool === name
+                ? "bg-white/20 text-white"
+                : "text-white/70 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            <Icon className="h-4 w-4" strokeWidth={1.7} />
+          </button>
+        ))}
+        <div className="relative mt-2 h-8 w-8">
+          <Circle
+            aria-hidden="true"
+            className="absolute left-0 top-0 h-5 w-5 fill-white text-white"
+          />
+          <label
+            title="Choose tool color"
+            className="absolute bottom-0 right-0 h-5 w-5 cursor-pointer overflow-hidden rounded-full border border-white/70"
+            style={{ backgroundColor: sidebarColor }}
+          >
+            <span className="sr-only">Choose tool color</span>
+            <input
+              type="color"
+              value={sidebarColor}
+              onChange={(event) => setSidebarColor(event.target.value)}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              aria-label="Choose tool color"
+            />
+          </label>
+        </div>
+      </aside>
 
       <main
         className="mx-auto mt-20 w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8"
