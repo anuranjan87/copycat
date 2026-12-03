@@ -1146,15 +1146,14 @@ ${cleanHtml}`
         </div>
 
         <div className="flex items-center gap-4">
-          <a
-            href={`/${username}`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={openDraftPreview}
             className="text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5"
           >
             <Globe className="h-4 w-4" />
-            <span className="hidden sm:inline">Live</span>
-          </a>
+            <span className="hidden sm:inline">Preview</span>
+          </button>
 
           <div className="h-6 w-px bg-slate-700/20" />
 

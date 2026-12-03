@@ -1237,15 +1237,14 @@ console.log("FIELDS LENGTH:", fields.length)
         </div>
 
         <div className="flex items-center gap-3">
-          <a
-            href={`/${username}`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={openDraftPreview}
             className="flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-white"
           >
             <Globe className="h-4 w-4" />
-            <span className="hidden sm:inline">Live</span>
-          </a>
+            <span className="hidden sm:inline">Preview</span>
+          </button>
 
           <div className="h-6 w-px bg-slate-700/40" />
 

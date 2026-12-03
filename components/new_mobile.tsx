@@ -15,7 +15,6 @@ import {
   Download,
   Fullscreen,
   Minimize,
-  Settings,
   Menu,
 } from 'lucide-react'
 import { updateWebsiteContent, generateCodeWithAI, getTemplateById } from '@/lib/website-actions'
@@ -778,9 +777,9 @@ ${cleanHtml}`
                   <div className="py-1">
                     <MenuItem
                       icon={<Globe className="h-4 w-4" />}
-                      label="Live site"
+                      label="Preview"
                       onClick={() => {
-                        window.open(`/${username}`, '_blank')
+                        openDraftPreview()
                         setMenuOpen(false)
                       }}
                     />
@@ -824,14 +823,6 @@ ${cleanHtml}`
                       </button>
                     </div>
                     <div className="border-t border-slate-700/20 my-1" />
-                    <MenuItem
-                      icon={<Settings className="h-4 w-4" />}
-                      label="Open draft preview in new tab"
-                      onClick={() => {
-                        openDraftPreview()
-                        setMenuOpen(false)
-                      }}
-                    />
                   </div>
                 </div>
               </>
