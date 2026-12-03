@@ -8,6 +8,7 @@ import {
   Globe2,
   House,
   LayoutGrid,
+  Mail,
   Megaphone,
   Settings,
   Sparkles,
@@ -31,7 +32,11 @@ export default function DesignToolSidebar() {
 
   const navigation = [
     { name: "Chatbot", href: `/studio/${username}`, icon: House },
-    { name: "Dashboard", href: `/dashboard/${username}`, icon: House },
+    {
+      name: "Send Bulk Email",
+      href: `/ai_ui/${username}`,
+      icon: Mail,
+    },
     { name: "Templates", href: `/templates/${username}`, icon: LayoutGrid },
     {
       name: "Analytics",
@@ -77,14 +82,10 @@ export default function DesignToolSidebar() {
             pathname === `/dashboard/${username}` ||
             pathname.startsWith(`/dashboard/${username}/`);
           const isActive =
-            (name === "Dashboard" &&
-              isDashboardRoute &&
-              searchParams.get("view") !== "analytics") ||
             (name === "Analytics" &&
               isDashboardRoute &&
               searchParams.get("view") === "analytics") ||
-            (name !== "Dashboard" &&
-              name !== "Analytics" &&
+            (name !== "Analytics" &&
               (pathname === route || pathname.startsWith(`${route}/`)));
 
           return (
