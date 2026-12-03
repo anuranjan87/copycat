@@ -1042,7 +1042,7 @@ export default function Page() {
   }
 
   return (
-    <main className="min-h-screen bg-transparent pb-16 text-zinc-800 antialiased transition-colors duration-200 dark:bg-transparent dark:text-zinc-100 xl:ml-60 xl:pb-0">
+    <main className="flex h-[100dvh] flex-col overflow-hidden bg-transparent pb-16 text-zinc-800 antialiased transition-colors duration-200 dark:bg-transparent dark:text-zinc-100 xl:ml-60 xl:pb-0">
 
       {/* ---------------------------------------- */}
       {/* CONTROLS */}
@@ -1054,7 +1054,7 @@ export default function Page() {
       {/* CONTENT */}
       {/* ---------------------------------------- */}
 
-      <section className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-3xl flex-col items-center justify-between px-4 pb-8 pt-24 sm:px-6">
+      <section className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col items-center overflow-y-auto px-4 py-5 sm:px-6">
 
         {history.length === 0 ? (
           <div className="my-auto w-full max-w-2xl">
@@ -1280,7 +1280,7 @@ export default function Page() {
       {/* INPUT */}
       {/* ---------------------------------------- */}
 
-     <div className="flex w-full flex-col items-center bg-gradient-to-t from-zinc-200/70 via-zinc-100/50 to-transparent px-4 pb-5 pt-3 dark:from-zinc-900/80 dark:via-zinc-900/40">
+     <div className="flex w-full shrink-0 flex-col items-center bg-gradient-to-t from-zinc-200/70 via-zinc-100/50 to-transparent px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 dark:from-zinc-900/80 dark:via-zinc-900/40">
 
   <form
     onSubmit={search}
@@ -1457,31 +1457,8 @@ function WelcomeMessage({
               : welcomeExamples
   return (
     <>
-      <Card
-        className="relative mx-auto w-full overflow-hidden border border-white/70"
-        style={{ borderRadius: "30px" }}
-      >
-        <div className="relative h-64 w-full overflow-hidden sm:h-80">
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage:
-                'url("https://3xxm6vnmie4vdjlz.public.blob.vercel-storage.com/Untitled%20design%20%281%29.png")',
-              backgroundSize: "105% auto",
-              backgroundPosition: "center 38%",
-              backgroundColor: "#fff",
-            }}
-            aria-hidden="true"
-          />
-
-          <div
-            className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-white/90"
-            aria-hidden="true"
-          />
-
-        </div>
-
-        <CardContent className="relative z-10 flex w-full flex-col gap-4 bg-white/90 px-4 py-4 text-center dark:bg-zinc-950/90 sm:px-6">
+      <Card className="mx-auto w-full overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+        <CardContent className="flex w-full flex-col gap-4 px-4 py-5 text-center sm:px-6">
           <div>
             <p className="mb-2 text-xl font-semibold text-zinc-900 dark:text-zinc-100">
               {firstName === "For You" ? firstName : `Hi, ${firstName}`}
