@@ -1230,13 +1230,6 @@ ${cleanHtml}`
                 )}
               </button>
 
-              <button
-                onClick={openDraftPreview}
-                className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-slate-500 transition hover:bg-slate-800 hover:text-white"
-              >
-                <Globe className="h-3.5 w-3.5" />
-                Preview
-              </button>
             </div>
 
           </div>
