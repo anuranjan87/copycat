@@ -1116,26 +1116,6 @@ ${cleanHtml}`
 
       {/* Top Navigation */}
       <nav className="flex-shrink-0 border-b border-slate-700/20 bg-slate-900/80 backdrop-blur-md px-4 sm:px-8 py-2 flex items-center justify-between z-10">
-        <div className="flex items-center gap-6">
-          <div className="hidden md:flex items-center gap-4 text-xs text-slate-400">
-            {lastPublished && (
-              <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3 text-slate-400" />
-                <span>Last published: {formatTime(lastPublished)}</span>
-              </div>
-            )}
-            {lastSaved && (
-              <>
-                <div className="h-4 w-px bg-slate-700/20" />
-                <div className="flex items-center gap-1">
-                  <Save className="h-3 w-3 text-slate-400" />
-                  <span>Saved: {formatTime(lastSaved)}</span>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-
         <div className="flex items-center gap-4">
           <button
             type="button"
@@ -1174,9 +1154,30 @@ ${cleanHtml}`
           <button
             onClick={handleCloseEditor}
             className="text-slate-400 hover:text-white transition-transform hover:scale-110"
+            aria-label="Close editor"
           >
             <XCircle className="h-5 w-5" />
           </button>
+        </div>
+
+        <div className="flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-4 text-xs text-slate-400">
+            {lastPublished && (
+              <div className="flex items-center gap-1">
+                <Clock className="h-3 w-3 text-slate-400" />
+                <span>Last published: {formatTime(lastPublished)}</span>
+              </div>
+            )}
+            {lastSaved && (
+              <>
+                <div className="h-4 w-px bg-slate-700/20" />
+                <div className="flex items-center gap-1">
+                  <Save className="h-3 w-3 text-slate-400" />
+                  <span>Saved: {formatTime(lastSaved)}</span>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </nav>
 

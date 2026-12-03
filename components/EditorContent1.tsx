@@ -1215,18 +1215,6 @@ console.log("FIELDS LENGTH:", fields.length)
           TOP BAR
           ---------------------------------------------------------- */}
       <nav className="z-20 flex shrink-0 items-center justify-between border-b border-slate-700/30 bg-slate-950/85 px-4 py-2.5 backdrop-blur-xl sm:px-7">
-        <div className="flex items-center gap-5">
-          {lastPublished && (
-            <div className="hidden items-center gap-1.5 text-[11px] text-slate-500 lg:flex">
-              <Clock className="h-3 w-3" />
-              {`Published ${lastPublished.toLocaleTimeString('en-US', {
-                hour: '2-digit',
-                minute: '2-digit',
-              })}`}
-            </div>
-          )}
-        </div>
-
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -1259,6 +1247,18 @@ console.log("FIELDS LENGTH:", fields.length)
           >
             <XCircle className="h-5 w-5" />
           </button>
+        </div>
+
+        <div className="flex items-center gap-5">
+          {lastPublished && (
+            <div className="hidden items-center gap-1.5 text-[11px] text-slate-500 lg:flex">
+              <Clock className="h-3 w-3" />
+              {`Published ${lastPublished.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}`}
+            </div>
+          )}
         </div>
       </nav>
 
