@@ -11,8 +11,6 @@ import {
   AlertCircle,
   Zap,
   Save,
-  Pickaxe,
-  Drum,
   Globe,
   Download,
   Fullscreen,
@@ -778,26 +776,6 @@ ${cleanHtml}`
                 />
                 <div className="absolute right-0 mt-2 w-64 bg-slate-800 border border-slate-700/30 rounded-lg shadow-xl z-50 overflow-hidden">
                   <div className="py-1">
-                    <MenuItem
-                      icon={<Pickaxe className="h-4 w-4" />}
-                      label="Templates"
-                      onClick={() => {
-                        router.push(
-                          categoryFromUrl
-                            ? `/templates/${username}?category=${encodeURIComponent(categoryFromUrl)}`
-                            : `/templates/${username}`
-                        )
-                        setMenuOpen(false)
-                      }}
-                    />
-                    <MenuItem
-                      icon={<Drum className="h-4 w-4" />}
-                      label="Tutorial"
-                      onClick={() => {
-                        router.push('/tutorial')
-                        setMenuOpen(false)
-                      }}
-                    />
                     <MenuItem
                       icon={<Globe className="h-4 w-4" />}
                       label="Live site"

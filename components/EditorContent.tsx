@@ -6,9 +6,7 @@ import {
   SendIcon,
   Loader2,
   Download,
-  Pickaxe,
   XCircle,
-  Drum,
   Fullscreen,
   Minimize,
   Sparkles,
@@ -1148,24 +1146,6 @@ ${cleanHtml}`
         </div>
 
         <div className="flex items-center gap-4">
-          <a
-            href={
-              categoryFromUrl
-                ? `/templates/${username}?category=${encodeURIComponent(categoryFromUrl)}`
-                : `/templates/${username}`
-            }
-            className="text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5"
-          >
-            <Pickaxe className="h-4 w-4" />
-            <span className="hidden sm:inline">Templates</span>
-          </a>
-          <a
-            href={`/tutorial`}
-            className="text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5"
-          >
-            <Drum className="h-4 w-4" />
-            <span className="hidden sm:inline">Tutorial</span>
-          </a>
           <a
             href={`/${username}`}
             target="_blank"

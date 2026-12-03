@@ -16,7 +16,6 @@ import {
   Globe,
   Loader2,
   Minimize,
-  Pickaxe,
   Save,
   SendIcon,
   Shield,
@@ -1238,25 +1237,6 @@ console.log("FIELDS LENGTH:", fields.length)
         </div>
 
         <div className="flex items-center gap-3">
-          <a
-            href={
-              categoryFromUrl
-                ? `/templates/${username}?category=${encodeURIComponent(categoryFromUrl)}`
-                : `/templates/${username}`
-            }
-            className="flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-white"
-          >
-            <Pickaxe className="h-4 w-4" />
-            <span className="hidden sm:inline">Templates</span>
-          </a>
-
-          <a
-            href="/tutorial"
-            className="hidden text-xs text-slate-400 transition hover:text-white sm:block"
-          >
-            Tutorial
-          </a>
-
           <a
             href={`/${username}`}
             target="_blank"
