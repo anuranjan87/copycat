@@ -1267,7 +1267,7 @@ console.log("FIELDS LENGTH:", fields.length)
           LEFT = LIVE WEBSITE
           RIGHT = SIMPLE CONTENT FORM
           ---------------------------------------------------------- */}
-      <div className="flex min-h-0 flex-1 gap-3 overflow-hidden p-3">
+      <div className="flex min-h-0 flex-1 gap-3 overflow-hidden px-3">
         {/* LIVE PREVIEW */}
         <section className="relative flex min-w-0 flex-[1.25] flex-col overflow-hidden rounded-xl border border-slate-700/30 bg-slate-900/60 shadow-2xl">
           <div className="flex shrink-0 items-center justify-between border-b border-slate-700/20 px-4 py-2">
@@ -1342,7 +1342,7 @@ console.log("FIELDS LENGTH:", fields.length)
         {/* --------------------------------------------------------
             RIGHT PANEL – SIMPLE MODE ONLY
             -------------------------------------------------------- */}
-        <section className="flex min-w-[360px] max-w-[510px] flex-[0.75] flex-col overflow-hidden rounded-xl border border-slate-700/30 bg-slate-900/80 shadow-2xl">
+        <section className="flex h-full min-h-0 min-w-[360px] max-w-[510px] flex-[0.75] flex-col overflow-hidden rounded-xl border border-slate-700/30 bg-slate-900/80 shadow-2xl">
           <div className="shrink-0 border-b border-slate-700/30 px-5 py-4">
             <div className="flex items-start justify-between gap-3">
               <div>
