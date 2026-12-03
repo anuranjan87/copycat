@@ -1214,36 +1214,42 @@ console.log("FIELDS LENGTH:", fields.length)
       {/* ----------------------------------------------------------
           TOP BAR
           ---------------------------------------------------------- */}
-      <nav className="z-20 flex shrink-0 items-center justify-between border-b border-slate-700/30 bg-slate-950/85 px-4 py-2.5 backdrop-blur-xl sm:px-7">
-        <div className="flex items-center gap-3">
+      <nav className="z-20 flex shrink-0 items-center justify-between border-b border-slate-800/80 bg-slate-950/95 px-4 py-2.5 shadow-sm backdrop-blur-xl sm:px-7">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={openDraftPreview}
-            className="flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-white"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-800 px-3 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
           >
             <Globe className="h-4 w-4" />
             <span className="hidden sm:inline">Preview</span>
           </button>
 
-          <div className="h-6 w-px bg-slate-700/40" />
-
-          <div className="flex rounded-lg bg-slate-800/70 p-0.5">
+          <div
+            className="inline-flex h-9 items-center rounded-lg border border-slate-800 bg-slate-900/80 p-1"
+            role="group"
+            aria-label="Preview viewport"
+          >
             <button
+              type="button"
               onClick={() => setViewMode('mobile')}
-              className={`rounded-md px-2.5 py-1 text-xs transition ${
+              aria-pressed={viewMode === 'mobile'}
+              className={`h-7 rounded-md px-3 text-xs font-medium transition ${
                 viewMode === 'mobile'
-                  ? 'bg-blue-500/20 text-blue-300'
-                  : 'text-slate-500 hover:text-white'
+                  ? 'bg-slate-700 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               Mobile
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('desktop')}
-              className={`rounded-md px-2.5 py-1 text-xs transition ${
+              aria-pressed={viewMode === 'desktop'}
+              className={`h-7 rounded-md px-3 text-xs font-medium transition ${
                 viewMode === 'desktop'
-                  ? 'bg-blue-500/20 text-blue-300'
-                  : 'text-slate-500 hover:text-white'
+                  ? 'bg-slate-700 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               Desktop
@@ -1251,8 +1257,9 @@ console.log("FIELDS LENGTH:", fields.length)
           </div>
 
           <button
+            type="button"
             onClick={toggleFullscreen}
-            className="rounded-md p-1.5 text-slate-500 transition hover:bg-slate-800 hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-400 transition hover:border-slate-700 hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
             title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
           >
@@ -1263,12 +1270,13 @@ console.log("FIELDS LENGTH:", fields.length)
             )}
           </button>
 
-          <div className="h-6 w-px bg-slate-700/40" />
+          <div className="mx-1 h-6 w-px bg-slate-800" />
 
           <button
+            type="button"
             onClick={handlePublish}
             disabled={isPublishing}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-medium text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-500 disabled:opacity-60"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-md shadow-blue-950/40 transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPublishing ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -1279,8 +1287,9 @@ console.log("FIELDS LENGTH:", fields.length)
           </button>
 
           <button
+            type="button"
             onClick={handleCloseEditor}
-            className="text-slate-500 transition hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-slate-500 transition hover:border-slate-800 hover:bg-slate-900 hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500/60"
             aria-label="Close editor"
           >
             <XCircle className="h-5 w-5" />
