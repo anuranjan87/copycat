@@ -1318,7 +1318,14 @@ console.log("FIELDS LENGTH:", fields.length)
 
             </div>
 
-            <div className="text-[11px] text-slate-600">Live preview</div>
+            <a
+              href={`https://7wingz.com/${encodeURIComponent(username)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] text-slate-600 no-underline transition hover:underline"
+            >
+              Live preview
+            </a>
           </div>
 
           <div className="flex-1 overflow-auto flex items-center justify-center bg-black/40 p-6 relative">
