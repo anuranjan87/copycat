@@ -31,7 +31,7 @@ export default function DesignToolSidebar() {
     .toUpperCase();
 
   const navigation = [
-    { name: "Chatbot", href: `/studio/${username}`, icon: House },
+    { name: "Chatbot", href: `/chatbot/${username}`, icon: House },
     {
       name: "Send Bulk Email",
       href: `/ai_ui/${username}`,

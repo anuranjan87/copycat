@@ -3,7 +3,6 @@
 import { use, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { useUser } from "@clerk/nextjs";
 import { motion, useReducedMotion } from "framer-motion";
 
 import {
@@ -43,23 +42,9 @@ export default function Page({ params }: PageProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isPremium } = useSubscription();
-  const { user } = useUser();
-
-  // ------------------------------------------------------------
-  // Real first name from Clerk (falls back gracefully)
-  // ------------------------------------------------------------
-
-  const firstName = useMemo(() => {
-    return (
-      user?.firstName?.trim() ||
-      user?.username?.trim() ||
-      user?.fullName?.split(" ")[0]?.trim() ||
-      ""
-    );
-  }, [user]);
 
   // Workspace categories
-  const categories = useMemo(() => getCategories(firstName), [firstName]);
+  const categories = useMemo(() => getCategories(), []);
   const prefersReducedMotion = useReducedMotion();
 
   // ------------------------------------------------------------

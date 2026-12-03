@@ -1042,7 +1042,7 @@ export default function Page() {
   }
 
   return (
-    <main className="min-h-screen bg-transparent text-zinc-800 antialiased transition-colors duration-200 dark:bg-transparent dark:text-zinc-100">
+    <main className="min-h-screen bg-transparent pb-16 text-zinc-800 antialiased transition-colors duration-200 dark:bg-transparent dark:text-zinc-100 xl:ml-60 xl:pb-0">
 
       {/* ---------------------------------------- */}
       {/* CONTROLS */}
@@ -1439,6 +1439,11 @@ function WelcomeMessage({
 }) {
   const { user } = useUser()
   const [isPromptPickerOpen, setIsPromptPickerOpen] = useState(false)
+  const firstName =
+    user?.firstName?.trim() ||
+    user?.username?.trim() ||
+    user?.fullName?.split(/\s+/)[0]?.trim() ||
+    "For You"
 
   const activeExamples =
     welcomeTab === "google-ads"
@@ -1478,6 +1483,9 @@ function WelcomeMessage({
 
         <CardContent className="relative z-10 flex w-full flex-col gap-4 bg-white/90 px-4 py-4 text-center dark:bg-zinc-950/90 sm:px-6">
           <div>
+            <p className="mb-2 text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+              {firstName === "For You" ? firstName : `Hi, ${firstName}`}
+            </p>
             <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-300">
               {welcomeTab === "account"
                 ? "Get a clear snapshot of your account, plan, and website status"
