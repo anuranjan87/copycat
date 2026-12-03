@@ -1490,16 +1490,6 @@ ${cleanHtml}`
         
           <span className="hidden sm:inline">•</span>
         </div>
-        <div className="flex items-center gap-4">
-          <a href="/legal/privacy" className="hover:text-slate-300 transition">Privacy</a>
-          <a href="/legal/terms" className="hover:text-slate-300 transition">Terms</a>
-          <a href="/legal/support" className="hover:text-slate-300 transition flex items-center gap-1">
-             Support
-          </a>
-          <a href="/legal/refund" className="hover:text-slate-300 transition flex items-center gap-1">
-             Refunds
-          </a>
-        </div>
       </div>
 
       <PremiumRequiredModal

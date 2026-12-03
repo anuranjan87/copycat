@@ -1568,17 +1568,6 @@ console.log("FIELDS LENGTH:", fields.length)
           <Shield className="h-3 w-3 text-blue-400/60" />
           Secure connection
         </div>
-        <div className="hidden gap-4 sm:flex">
-          <a href="/legal/privacy" className="hover:text-slate-400">
-            Privacy
-          </a>
-          <a href="/legal/terms" className="hover:text-slate-400">
-            Terms
-          </a>
-          <a href="/legal/support" className="hover:text-slate-400">
-            Support
-          </a>
-        </div>
       </div>
 
       <PremiumRequiredModal
