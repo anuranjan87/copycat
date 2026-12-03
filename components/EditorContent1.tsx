@@ -1227,6 +1227,44 @@ console.log("FIELDS LENGTH:", fields.length)
 
           <div className="h-6 w-px bg-slate-700/40" />
 
+          <div className="flex rounded-lg bg-slate-800/70 p-0.5">
+            <button
+              onClick={() => setViewMode('mobile')}
+              className={`rounded-md px-2.5 py-1 text-xs transition ${
+                viewMode === 'mobile'
+                  ? 'bg-blue-500/20 text-blue-300'
+                  : 'text-slate-500 hover:text-white'
+              }`}
+            >
+              Mobile
+            </button>
+            <button
+              onClick={() => setViewMode('desktop')}
+              className={`rounded-md px-2.5 py-1 text-xs transition ${
+                viewMode === 'desktop'
+                  ? 'bg-blue-500/20 text-blue-300'
+                  : 'text-slate-500 hover:text-white'
+              }`}
+            >
+              Desktop
+            </button>
+          </div>
+
+          <button
+            onClick={toggleFullscreen}
+            className="rounded-md p-1.5 text-slate-500 transition hover:bg-slate-800 hover:text-white"
+            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+          >
+            {isFullscreen ? (
+              <Minimize className="h-4 w-4" />
+            ) : (
+              <Fullscreen className="h-4 w-4" />
+            )}
+          </button>
+
+          <div className="h-6 w-px bg-slate-700/40" />
+
           <button
             onClick={handlePublish}
             disabled={isPublishing}
@@ -1270,45 +1308,7 @@ console.log("FIELDS LENGTH:", fields.length)
       <div className="flex min-h-0 flex-1 gap-3 overflow-hidden px-3">
         {/* LIVE PREVIEW */}
         <section className="relative flex min-w-0 flex-[1.25] flex-col overflow-hidden rounded-xl border border-slate-700/30 bg-slate-900/60 shadow-2xl">
-          <div className="flex shrink-0 items-center justify-between border-b border-slate-700/20 px-4 py-2">
-            <div className="flex items-center gap-2">
-              <div className="flex rounded-lg bg-slate-800/70 p-0.5">
-                <button
-                  onClick={() => setViewMode('mobile')}
-                  className={`rounded-md px-2.5 py-1 text-xs transition ${
-                    viewMode === 'mobile'
-                      ? 'bg-blue-500/20 text-blue-300'
-                      : 'text-slate-500 hover:text-white'
-                  }`}
-                >
-                  Mobile
-                </button>
-                <button
-                  onClick={() => setViewMode('desktop')}
-                  className={`rounded-md px-2.5 py-1 text-xs transition ${
-                    viewMode === 'desktop'
-                      ? 'bg-blue-500/20 text-blue-300'
-                      : 'text-slate-500 hover:text-white'
-                  }`}
-                >
-                  Desktop
-                </button>
-              </div>
-
-              <button
-                onClick={toggleFullscreen}
-                className="rounded-md p-1.5 text-slate-500 transition hover:bg-slate-800 hover:text-white"
-                title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-              >
-                {isFullscreen ? (
-                  <Minimize className="h-4 w-4" />
-                ) : (
-                  <Fullscreen className="h-4 w-4" />
-                )}
-              </button>
-
-            </div>
-
+          <div className="flex shrink-0 items-center justify-end border-b border-slate-700/20 px-4 py-2">
             <a
               href={`https://7wingz.com/${encodeURIComponent(username)}`}
               target="_blank"
