@@ -39,7 +39,7 @@ export default function DesignToolSidebar() {
     },
     { name: "Templates", href: `/templates/${username}`, icon: LayoutGrid },
     {
-      name: "Analytics",
+      name: "CRM & Analytics",
       href: `/dashboard/${username}?view=analytics`,
       icon: ChartNoAxesColumn,
     },
@@ -82,10 +82,10 @@ export default function DesignToolSidebar() {
             pathname === `/dashboard/${username}` ||
             pathname.startsWith(`/dashboard/${username}/`);
           const isActive =
-            (name === "Analytics" &&
+            (name === "CRM & Analytics" &&
               isDashboardRoute &&
               searchParams.get("view") === "analytics") ||
-            (name !== "Analytics" &&
+            (name !== "CRM & Analytics" &&
               (pathname === route || pathname.startsWith(`${route}/`)));
 
           return (
