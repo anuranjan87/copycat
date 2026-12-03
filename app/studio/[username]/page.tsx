@@ -65,7 +65,7 @@ type Message = {
 const examples = [
   "get the first website template",
   "fetch a random website template",
-  "find an apartment listing website",
+  "create ads using my business url",
   "I want more enquiries for my real-estate agency",
 ]
 
