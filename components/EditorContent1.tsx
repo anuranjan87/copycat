@@ -1216,24 +1216,15 @@ console.log("FIELDS LENGTH:", fields.length)
           ---------------------------------------------------------- */}
       <nav className="z-20 flex shrink-0 items-center justify-between border-b border-slate-700/30 bg-slate-950/85 px-4 py-2.5 backdrop-blur-xl sm:px-7">
         <div className="flex items-center gap-5">
-          <div className="hidden items-center gap-2 text-xs text-slate-400 md:flex">
-            <Sparkles className="h-4 w-4 text-blue-400" />
-            <span className="font-medium text-slate-300">
-              Customize your website
-            </span>
-          </div>
-
-          <div className="hidden h-4 w-px bg-slate-700/50 md:block" />
-
-          <div className="hidden items-center gap-1.5 text-[11px] text-slate-500 lg:flex">
-            <Clock className="h-3 w-3" />
-            {lastPublished
-              ? `Published ${lastPublished.toLocaleTimeString('en-US', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}`
-              : 'Not published yet'}
-          </div>
+          {lastPublished && (
+            <div className="hidden items-center gap-1.5 text-[11px] text-slate-500 lg:flex">
+              <Clock className="h-3 w-3" />
+              {`Published ${lastPublished.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}`}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-3">

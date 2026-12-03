@@ -731,14 +731,14 @@ ${cleanHtml}`
                 className="h-8 w-8 object-contain"
               />
             </div>
-            <div className="h-4 w-px bg-slate-700/20" />
-            <div className="flex items-center gap-1">
-              {lastPublished ? (
-                <span>Last published: {formatTime(lastPublished)}</span>
-              ) : (
-                <span>Not published yet</span>
-              )}
-            </div>
+            {lastPublished && (
+              <>
+                <div className="h-4 w-px bg-slate-700/20" />
+                <div className="flex items-center gap-1">
+                  <span>Last published: {formatTime(lastPublished)}</span>
+                </div>
+              </>
+            )}
             {lastSaved && (
               <>
                 <div className="h-4 w-px bg-slate-700/20" />

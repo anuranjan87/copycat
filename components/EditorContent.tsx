@@ -1118,21 +1118,12 @@ ${cleanHtml}`
       <nav className="flex-shrink-0 border-b border-slate-700/20 bg-slate-900/80 backdrop-blur-md px-4 sm:px-8 py-2 flex items-center justify-between z-10">
         <div className="flex items-center gap-6">
           <div className="hidden md:flex items-center gap-4 text-xs text-slate-400">
-             <div className="hidden items-center gap-2 text-xs text-slate-400 md:flex">
-                        <Sparkles className="h-4 w-4 text-blue-400" />
-                        <span className="font-medium text-slate-300">
-                          Customize your website
-                        </span>
-                      </div>
-            <div className="h-4 w-px bg-slate-700/20" />
-            <div className="flex items-center gap-1">
-              <Clock className="h-3 w-3 text-slate-400" />
-              {lastPublished ? (
+            {lastPublished && (
+              <div className="flex items-center gap-1">
+                <Clock className="h-3 w-3 text-slate-400" />
                 <span>Last published: {formatTime(lastPublished)}</span>
-              ) : (
-                <span>Not published yet</span>
-              )}
-            </div>
+              </div>
+            )}
             {lastSaved && (
               <>
                 <div className="h-4 w-px bg-slate-700/20" />
